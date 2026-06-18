@@ -1,0 +1,955 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>City Care Medical Centre | Dr. Arjun Mehra - Internal Medicine Specialist, Jaipur</title>
+<style>
+  :root{
+    --primary-blue:#0B5FFF;
+    --deep-blue:#0A3D91;
+    --light-blue:#EAF2FF;
+    --soft-gray:#F5F7FA;
+    --mid-gray:#7C8896;
+    --dark-text:#16213E;
+    --white:#FFFFFF;
+    --success:#1FAA59;
+    --radius-lg:20px;
+    --radius-md:14px;
+    --radius-sm:8px;
+    --shadow-soft:0 10px 30px rgba(11,95,255,0.08);
+    --shadow-card:0 8px 24px rgba(16,24,40,0.07);
+  }
+
+  *{margin:0;padding:0;box-sizing:border-box;}
+
+  html{scroll-behavior:smooth;}
+
+  body{
+    font-family:'Segoe UI', Arial, Helvetica, sans-serif;
+    color:var(--dark-text);
+    background:var(--white);
+    line-height:1.6;
+  }
+
+  img{max-width:100%;display:block;}
+
+  a{text-decoration:none;color:inherit;}
+
+  .container{
+    width:100%;
+    max-width:1180px;
+    margin:0 auto;
+    padding:0 24px;
+  }
+
+  section{
+    padding:80px 0;
+  }
+
+  h1,h2,h3,h4{
+    font-weight:700;
+    color:var(--dark-text);
+  }
+
+  .eyebrow{
+    display:inline-block;
+    background:var(--light-blue);
+    color:var(--primary-blue);
+    font-size:13px;
+    font-weight:700;
+    letter-spacing:0.06em;
+    text-transform:uppercase;
+    padding:6px 16px;
+    border-radius:30px;
+    margin-bottom:16px;
+  }
+
+  .section-title{
+    font-size:34px;
+    margin-bottom:14px;
+  }
+
+  .section-sub{
+    color:var(--mid-gray);
+    font-size:16px;
+    max-width:600px;
+  }
+
+  .center{
+    text-align:center;
+    margin:0 auto 50px auto;
+  }
+  .center .section-sub{margin:0 auto;}
+
+  /* ---------- BUTTONS ---------- */
+  .btn{
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    gap:8px;
+    padding:15px 32px;
+    border-radius:50px;
+    font-weight:600;
+    font-size:16px;
+    cursor:pointer;
+    border:none;
+    transition:transform .2s ease, box-shadow .2s ease;
+  }
+
+  .btn-primary{
+    background:var(--primary-blue);
+    color:var(--white);
+    box-shadow:0 12px 24px rgba(11,95,255,0.28);
+  }
+  .btn-primary:hover{transform:translateY(-2px);box-shadow:0 16px 28px rgba(11,95,255,0.35);}
+
+  .btn-outline{
+    background:var(--white);
+    color:var(--primary-blue);
+    border:2px solid var(--primary-blue);
+  }
+  .btn-outline:hover{background:var(--light-blue);transform:translateY(-2px);}
+
+  .btn-whatsapp{
+    background:var(--success);
+    color:var(--white);
+    box-shadow:0 12px 24px rgba(31,170,89,0.28);
+  }
+  .btn-whatsapp:hover{transform:translateY(-2px);}
+
+  /* ---------- HEADER ---------- */
+  header{
+    position:sticky;
+    top:0;
+    z-index:100;
+    background:rgba(255,255,255,0.96);
+    backdrop-filter:blur(6px);
+    border-bottom:1px solid #ECEFF3;
+  }
+
+  .navbar{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    padding:16px 24px;
+    max-width:1180px;
+    margin:0 auto;
+  }
+
+  .logo{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    font-size:20px;
+    font-weight:800;
+    color:var(--deep-blue);
+  }
+
+  .logo-icon{
+    width:40px;height:40px;
+    background:linear-gradient(135deg,var(--primary-blue),var(--deep-blue));
+    border-radius:12px;
+    display:flex;align-items:center;justify-content:center;
+    color:#fff;font-size:20px;
+  }
+
+  .nav-links{
+    display:flex;
+    gap:30px;
+    font-weight:600;
+    font-size:15px;
+    color:var(--dark-text);
+  }
+
+  .nav-links a:hover{color:var(--primary-blue);}
+
+  .nav-cta{display:flex;align-items:center;gap:14px;}
+
+  .nav-call{
+    font-weight:700;
+    color:var(--primary-blue);
+    font-size:15px;
+  }
+
+  .nav-toggle{display:none;}
+
+  /* ---------- HERO ---------- */
+  .hero{
+    background:linear-gradient(180deg,var(--light-blue) 0%, #FFFFFF 75%);
+    padding:70px 0 40px;
+    overflow:hidden;
+  }
+
+  .hero-grid{
+    display:grid;
+    grid-template-columns:1.1fr 0.9fr;
+    gap:50px;
+    align-items:center;
+  }
+
+  .hero-text .eyebrow{background:#fff;}
+
+  .hero-text h1{
+    font-size:44px;
+    line-height:1.18;
+    margin-bottom:18px;
+  }
+
+  .hero-text h1 span{color:var(--primary-blue);}
+
+  .hero-doc-line{
+    font-size:18px;
+    font-weight:700;
+    color:var(--deep-blue);
+    margin-bottom:6px;
+  }
+
+  .hero-qual{
+    font-size:15px;
+    color:var(--mid-gray);
+    margin-bottom:22px;
+  }
+
+  .hero-tagline{
+    font-size:17px;
+    color:var(--dark-text);
+    margin-bottom:30px;
+    max-width:520px;
+  }
+
+  .hero-cta-row{
+    display:flex;
+    gap:16px;
+    flex-wrap:wrap;
+    margin-bottom:34px;
+  }
+
+  .hero-stats{
+    display:flex;
+    gap:30px;
+    flex-wrap:wrap;
+  }
+
+  .hero-stat strong{
+    display:block;
+    font-size:24px;
+    color:var(--deep-blue);
+  }
+  .hero-stat span{
+    font-size:13px;
+    color:var(--mid-gray);
+  }
+
+  .hero-image-wrap{
+    position:relative;
+    display:flex;
+    justify-content:center;
+  }
+
+  .hero-image-card{
+    position:relative;
+    border-radius:var(--radius-lg);
+    overflow:hidden;
+    box-shadow:var(--shadow-soft);
+    border:6px solid #fff;
+    max-width:420px;
+  }
+
+  .hero-image-card img{
+    width:100%;
+    height:480px;
+    object-fit:cover;
+  }
+
+  .floating-badge{
+    position:absolute;
+    background:#fff;
+    border-radius:var(--radius-md);
+    box-shadow:var(--shadow-card);
+    padding:14px 18px;
+    display:flex;
+    align-items:center;
+    gap:10px;
+    font-size:14px;
+    font-weight:700;
+  }
+
+  .badge-rating{
+    top:24px;
+    right:-14px;
+    color:var(--deep-blue);
+  }
+  .badge-rating .stars{color:#FFB400;font-size:15px;}
+
+  .badge-exp{
+    bottom:28px;
+    left:-20px;
+    color:var(--deep-blue);
+  }
+  .badge-exp .num{
+    font-size:20px;
+    color:var(--primary-blue);
+  }
+
+  /* ---------- ABOUT ---------- */
+  .about-grid{
+    display:grid;
+    grid-template-columns:0.85fr 1.15fr;
+    gap:60px;
+    align-items:center;
+  }
+
+  .about-img-wrap{
+    position:relative;
+  }
+
+  .about-img-wrap img{
+    border-radius:var(--radius-lg);
+    box-shadow:var(--shadow-card);
+    width:100%;
+    height:420px;
+    object-fit:cover;
+  }
+
+  .about-exp-tag{
+    position:absolute;
+    bottom:-20px;
+    right:-20px;
+    background:var(--deep-blue);
+    color:#fff;
+    padding:20px 26px;
+    border-radius:var(--radius-md);
+    box-shadow:0 14px 30px rgba(10,61,145,0.35);
+    text-align:center;
+  }
+  .about-exp-tag strong{font-size:30px;display:block;}
+  .about-exp-tag span{font-size:12px;letter-spacing:0.04em;text-transform:uppercase;}
+
+  .about-text p{
+    color:var(--mid-gray);
+    margin-bottom:18px;
+    font-size:16px;
+  }
+
+  .about-points{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:18px;
+    margin-top:26px;
+  }
+
+  .about-point{
+    display:flex;
+    align-items:flex-start;
+    gap:12px;
+    background:var(--soft-gray);
+    padding:16px;
+    border-radius:var(--radius-sm);
+  }
+
+  .about-point .icon{
+    width:34px;height:34px;
+    flex-shrink:0;
+    background:var(--light-blue);
+    color:var(--primary-blue);
+    border-radius:50%;
+    display:flex;align-items:center;justify-content:center;
+    font-weight:800;
+  }
+
+  .about-point h4{font-size:15px;margin-bottom:3px;}
+  .about-point p{font-size:13px;color:var(--mid-gray);margin:0;}
+
+  /* ---------- SERVICES ---------- */
+  .services-bg{background:var(--soft-gray);}
+
+  .services-grid{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:26px;
+  }
+
+  .service-card{
+    background:var(--white);
+    border-radius:var(--radius-md);
+    padding:32px 26px;
+    box-shadow:var(--shadow-card);
+    transition:transform .25s ease, box-shadow .25s ease;
+    border:1px solid #EEF1F5;
+  }
+
+  .service-card:hover{
+    transform:translateY(-6px);
+    box-shadow:0 18px 34px rgba(16,24,40,0.12);
+  }
+
+  .service-icon{
+    width:56px;height:56px;
+    border-radius:16px;
+    background:linear-gradient(135deg,var(--light-blue),#DCEBFF);
+    color:var(--primary-blue);
+    display:flex;align-items:center;justify-content:center;
+    font-size:26px;
+    margin-bottom:20px;
+  }
+
+  .service-card h3{
+    font-size:19px;
+    margin-bottom:10px;
+  }
+
+  .service-card p{
+    color:var(--mid-gray);
+    font-size:14.5px;
+  }
+
+  /* ---------- WHY CHOOSE US ---------- */
+  .why-grid{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:24px;
+  }
+
+  .why-card{
+    text-align:center;
+    padding:36px 22px;
+    border-radius:var(--radius-md);
+    background:linear-gradient(180deg,#fff, var(--soft-gray));
+    border:1px solid #EEF1F5;
+    box-shadow:var(--shadow-card);
+  }
+
+  .why-icon{
+    width:64px;height:64px;
+    margin:0 auto 18px auto;
+    border-radius:50%;
+    background:var(--primary-blue);
+    color:#fff;
+    display:flex;align-items:center;justify-content:center;
+    font-size:26px;
+    box-shadow:0 12px 22px rgba(11,95,255,0.3);
+  }
+
+  .why-card h3{font-size:17px;margin-bottom:8px;}
+  .why-card p{font-size:14px;color:var(--mid-gray);}
+
+  /* ---------- REVIEWS ---------- */
+  .reviews-bg{background:var(--soft-gray);}
+
+  .reviews-summary{
+    display:flex;
+    align-items:center;
+    gap:18px;
+    justify-content:center;
+    margin-bottom:46px;
+    flex-wrap:wrap;
+  }
+
+  .rating-score{
+    font-size:46px;
+    font-weight:800;
+    color:var(--deep-blue);
+  }
+
+  .rating-meta{
+    text-align:left;
+  }
+  .rating-meta .stars{color:#FFB400;font-size:18px;}
+  .rating-meta p{font-size:13px;color:var(--mid-gray);}
+
+  .reviews-grid{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:24px;
+  }
+
+  .review-card{
+    background:#fff;
+    border-radius:var(--radius-md);
+    padding:26px;
+    box-shadow:var(--shadow-card);
+    border:1px solid #EEF1F5;
+  }
+
+  .review-top{
+    display:flex;
+    align-items:center;
+    gap:12px;
+    margin-bottom:12px;
+  }
+
+  .review-avatar{
+    width:44px;height:44px;
+    border-radius:50%;
+    background:var(--light-blue);
+    color:var(--primary-blue);
+    font-weight:800;
+    display:flex;align-items:center;justify-content:center;
+    font-size:16px;
+  }
+
+  .review-name{font-size:15px;font-weight:700;}
+  .review-date{font-size:12px;color:var(--mid-gray);}
+
+  .review-stars{color:#FFB400;font-size:14px;margin-bottom:10px;}
+  .review-stars.gray{color:#D9DEE5;}
+
+  .review-card p{
+    font-size:14px;
+    color:var(--dark-text);
+  }
+
+  .review-card.negative{
+    border:1px solid #F4D9D9;
+    background:#FFFBFB;
+  }
+
+  /* ---------- CONTACT ---------- */
+  .contact-grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:40px;
+  }
+
+  .contact-card{
+    background:linear-gradient(135deg,var(--deep-blue),var(--primary-blue));
+    color:#fff;
+    border-radius:var(--radius-lg);
+    padding:40px;
+    box-shadow:var(--shadow-soft);
+  }
+
+  .contact-card h3{
+    color:#fff;
+    font-size:24px;
+    margin-bottom:22px;
+  }
+
+  .contact-row{
+    display:flex;
+    align-items:flex-start;
+    gap:14px;
+    margin-bottom:22px;
+  }
+
+  .contact-row .icon{
+    width:42px;height:42px;
+    border-radius:12px;
+    background:rgba(255,255,255,0.16);
+    display:flex;align-items:center;justify-content:center;
+    flex-shrink:0;
+    font-size:18px;
+  }
+
+  .contact-row h4{
+    color:#fff;
+    font-size:15px;
+    margin-bottom:4px;
+  }
+  .contact-row p, .contact-row a{
+    color:rgba(255,255,255,0.85);
+    font-size:14px;
+  }
+
+  .contact-actions{
+    display:flex;
+    gap:14px;
+    margin-top:30px;
+    flex-wrap:wrap;
+  }
+
+  .map-card{
+    border-radius:var(--radius-lg);
+    overflow:hidden;
+    box-shadow:var(--shadow-card);
+    min-height:380px;
+  }
+
+  .map-card iframe{
+    width:100%;
+    height:100%;
+    border:0;
+    min-height:380px;
+  }
+
+  /* ---------- FOOTER ---------- */
+  footer{
+    background:var(--dark-text);
+    color:#C9D2E0;
+    padding:50px 0 24px;
+  }
+
+  .footer-grid{
+    display:grid;
+    grid-template-columns:1.3fr 1fr 1fr;
+    gap:34px;
+    margin-bottom:34px;
+  }
+
+  .footer-logo{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    font-size:19px;
+    font-weight:800;
+    color:#fff;
+    margin-bottom:14px;
+  }
+
+  footer h4{
+    color:#fff;
+    font-size:15px;
+    margin-bottom:16px;
+  }
+
+  footer ul{list-style:none;}
+  footer ul li{margin-bottom:10px;font-size:14px;}
+  footer ul li a:hover{color:#fff;}
+
+  .footer-bottom{
+    border-top:1px solid rgba(255,255,255,0.1);
+    padding-top:20px;
+    text-align:center;
+    font-size:13px;
+    color:#8A93A6;
+  }
+
+  /* ---------- RESPONSIVE ---------- */
+  @media (max-width: 980px){
+    .hero-grid{grid-template-columns:1fr;}
+    .hero-image-wrap{order:-1;margin-bottom:10px;}
+    .about-grid{grid-template-columns:1fr;}
+    .about-img-wrap{max-width:420px;margin:0 auto 40px auto;}
+    .services-grid{grid-template-columns:repeat(2,1fr);}
+    .why-grid{grid-template-columns:repeat(2,1fr);}
+    .reviews-grid{grid-template-columns:repeat(2,1fr);}
+    .contact-grid{grid-template-columns:1fr;}
+    .footer-grid{grid-template-columns:1fr 1fr;}
+  }
+
+  @media (max-width: 760px){
+    .nav-links{display:none;}
+    .nav-call{display:none;}
+    section{padding:60px 0;}
+    .hero-text h1{font-size:32px;}
+    .section-title{font-size:27px;}
+    .services-grid{grid-template-columns:1fr;}
+    .why-grid{grid-template-columns:1fr;}
+    .reviews-grid{grid-template-columns:1fr;}
+    .footer-grid{grid-template-columns:1fr;}
+    .hero-image-card img{height:360px;}
+    .badge-exp{left:6px;}
+    .badge-rating{right:6px;}
+    .about-exp-tag{right:6px;bottom:-16px;}
+  }
+
+  @media (max-width:420px){
+    .container{padding:0 16px;}
+    .hero-cta-row{flex-direction:column;align-items:flex-start;}
+    .hero-cta-row .btn{width:100%;justify-content:center;}
+  }
+</style>
+</head>
+<body>
+
+<!-- ================= HEADER ================= -->
+<header>
+  <div class="navbar">
+    <div class="logo">
+      <div class="logo-icon">&#10010;</div>
+      City Care Medical Centre
+    </div>
+    <nav class="nav-links">
+      <a href="#about">About</a>
+      <a href="#services">Services</a>
+      <a href="#why">Why Us</a>
+      <a href="#reviews">Reviews</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <div class="nav-cta">
+      <a href="tel:01412550812" class="nav-call">&#128222; 0141 255 0812</a>
+      <a href="#contact" class="btn btn-primary" style="padding:11px 22px;font-size:14px;">Book Appointment</a>
+    </div>
+  </div>
+</header>
+
+<!-- ================= HERO ================= -->
+<section class="hero">
+  <div class="container hero-grid">
+    <div class="hero-text">
+      <span class="eyebrow">35+ Years of Trusted Care</span>
+      <h1>Trusted <span>Internal Medicine</span> Specialist in Jaipur</h1>
+      <p class="hero-doc-line">Dr. Arjun Mehra</p>
+      <p class="hero-qual">MBBS, MD (Internal Medicine)</p>
+      <p class="hero-tagline">City Care Medical Centre provides expert, compassionate treatment for Diabetes, Thyroid, BP, Asthma, Fever & Infections — backed by over three decades of clinical experience.</p>
+      <div class="hero-cta-row">
+        <a href="#contact" class="btn btn-primary">&#128197; Book Appointment</a>
+        <a href="tel:01412550812" class="btn btn-outline">&#128222; Call Now</a>
+      </div>
+      <div class="hero-stats">
+        <div class="hero-stat"><strong>35+</strong><span>Years Experience</span></div>
+        <div class="hero-stat"><strong>4.3 &#11088;</strong><span>55 Google Reviews</span></div>
+        <div class="hero-stat"><strong>Online</strong><span>Consultation Available</span></div>
+      </div>
+    </div>
+    <div class="hero-image-wrap">
+      <div class="hero-image-card">
+        <img src="https://images.unsplash.com/photo-1622253692010-333f2da6031d?auto=format&fit=crop&w=700&q=80" alt="Dr. Arjun Mehra - Internal Medicine Specialist">
+      </div>
+      <div class="floating-badge badge-rating"><span class="stars">&#11088;&#11088;&#11088;&#11088;&#9734;</span> 4.3 / 55 Reviews</div>
+      <div class="floating-badge badge-exp"><span class="num">35+</span> Yrs Experience</div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= ABOUT ================= -->
+<section id="about">
+  <div class="container about-grid">
+    <div class="about-img-wrap">
+      <img src="https://images.unsplash.com/photo-1559839734-2b71ea197ec2?auto=format&fit=crop&w=600&q=80" alt="Dr. Arjun Mehra consulting a patient">
+      <div class="about-exp-tag"><strong>35+</strong><span>Years Practice</span></div>
+    </div>
+    <div class="about-text">
+      <span class="eyebrow">About The Doctor</span>
+      <h2 class="section-title">Meet Dr. Arjun Mehra, MBBS, MD</h2>
+      <p>Dr. Arjun Mehra is a senior Internal Medicine specialist based in Jaipur, Rajasthan, with over 35 years of dedicated clinical practice. He has treated thousands of patients with chronic and acute conditions, building a reputation for accurate diagnosis and attentive, patient-first care.</p>
+      <p>At City Care Medical Centre, Dr. Mehra focuses on long-term management of lifestyle conditions such as Diabetes, Thyroid disorders and Blood Pressure, alongside everyday concerns like Fever, Infections and Asthma — combining experience with a calm, reassuring approach.</p>
+      <div class="about-points">
+        <div class="about-point">
+          <div class="icon">35</div>
+          <div><h4>Decades of Trust</h4><p>35+ years treating families across Jaipur</p></div>
+        </div>
+        <div class="about-point">
+          <div class="icon">&#10003;</div>
+          <div><h4>Accurate Diagnosis</h4><p>Evidence-based, careful evaluation</p></div>
+        </div>
+        <div class="about-point">
+          <div class="icon">&#9825;</div>
+          <div><h4>Patient-First Care</h4><p>Time, attention & honest guidance</p></div>
+        </div>
+        <div class="about-point">
+          <div class="icon">&#128249;</div>
+          <div><h4>Online Consultation</h4><p>Convenient remote consultations</p></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= SERVICES ================= -->
+<section id="services" class="services-bg">
+  <div class="container">
+    <div class="center">
+      <span class="eyebrow">What We Treat</span>
+      <h2 class="section-title">Comprehensive Internal Medicine Services</h2>
+      <p class="section-sub">Personalised treatment plans for chronic and acute conditions, backed by 35+ years of clinical expertise.</p>
+    </div>
+    <div class="services-grid">
+      <div class="service-card">
+        <div class="service-icon">&#129505;</div>
+        <h3>Diabetes Treatment</h3>
+        <p>Complete diagnosis and long-term management of Type 1 & Type 2 Diabetes with regular monitoring.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">&#9879;</div>
+        <h3>Thyroid Management</h3>
+        <p>Hormone testing and personalised treatment for Hypothyroidism, Hyperthyroidism and related disorders.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">&#128147;</div>
+        <h3>BP Control</h3>
+        <p>Blood pressure evaluation and medication management to keep hypertension safely under control.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">&#127807;</div>
+        <h3>Asthma Care</h3>
+        <p>Respiratory assessment, inhaler guidance and ongoing asthma & allergy management.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">&#127811;</div>
+        <h3>Fever & Infection</h3>
+        <p>Prompt diagnosis and treatment for viral, bacterial and seasonal infections.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">&#128221;</div>
+        <h3>General Consultation</h3>
+        <p>Routine check-ups, health advice and referrals for all-round internal medicine concerns.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= WHY CHOOSE US ================= -->
+<section id="why">
+  <div class="container">
+    <div class="center">
+      <span class="eyebrow">Why Choose Us</span>
+      <h2 class="section-title">Care You Can Rely On</h2>
+      <p class="section-sub">A clinic built on decades of clinical experience and genuine patient relationships.</p>
+    </div>
+    <div class="why-grid">
+      <div class="why-card">
+        <div class="why-icon">&#127942;</div>
+        <h3>35+ Years Experience</h3>
+        <p>Deep clinical expertise across thousands of cases.</p>
+      </div>
+      <div class="why-card">
+        <div class="why-icon">&#127919;</div>
+        <h3>Accurate Diagnosis</h3>
+        <p>Careful evaluation before any treatment plan.</p>
+      </div>
+      <div class="why-card">
+        <div class="why-icon">&#9829;</div>
+        <h3>Compassionate Care</h3>
+        <p>Patients treated with patience, respect & time.</p>
+      </div>
+      <div class="why-card">
+        <div class="why-icon">&#128241;</div>
+        <h3>Online Consultation</h3>
+        <p>Speak to the doctor from the comfort of home.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= REVIEWS ================= -->
+<section id="reviews" class="reviews-bg">
+  <div class="container">
+    <div class="center">
+      <span class="eyebrow">Patient Reviews</span>
+      <h2 class="section-title">What Our Patients Say</h2>
+    </div>
+    <div class="reviews-summary">
+      <div class="rating-score">4.3</div>
+      <div class="rating-meta">
+        <div class="stars">&#11088;&#11088;&#11088;&#11088;&#9734;</div>
+        <p>Based on 55 Google Reviews</p>
+      </div>
+    </div>
+    <div class="reviews-grid">
+      <div class="review-card">
+        <div class="review-top">
+          <div class="review-avatar">S</div>
+          <div><div class="review-name">Sunita Sharma</div><div class="review-date">2 months ago</div></div>
+        </div>
+        <div class="review-stars">&#11088;&#11088;&#11088;&#11088;&#11088;</div>
+        <p>Dr. Mehra has been treating my diabetes for years. Very thorough and explains everything clearly. Highly recommend.</p>
+      </div>
+      <div class="review-card">
+        <div class="review-top">
+          <div class="review-avatar">R</div>
+          <div><div class="review-name">Rohit Agarwal</div><div class="review-date">3 weeks ago</div></div>
+        </div>
+        <div class="review-stars">&#11088;&#11088;&#11088;&#11088;&#9734;</div>
+        <p>Good experience overall. The doctor is knowledgeable and the online consultation was convenient for my BP follow-up.</p>
+      </div>
+      <div class="review-card negative">
+        <div class="review-top">
+          <div class="review-avatar">K</div>
+          <div><div class="review-name">Kavita Joshi</div><div class="review-date">1 month ago</div></div>
+        </div>
+        <div class="review-stars">&#11088;&#11088;&#9734;&#9734;&#9734;</div>
+        <p>Treatment was fine but the waiting time was longer than expected on my visit. Reception could be more organised.</p>
+      </div>
+      <div class="review-card">
+        <div class="review-top">
+          <div class="review-avatar">A</div>
+          <div><div class="review-name">Anil Verma</div><div class="review-date">2 weeks ago</div></div>
+        </div>
+        <div class="review-stars">&#11088;&#11088;&#11088;&#11088;&#11088;</div>
+        <p>35 years of experience really shows. My thyroid levels are finally stable after consulting Dr. Mehra.</p>
+      </div>
+      <div class="review-card negative">
+        <div class="review-top">
+          <div class="review-avatar">P</div>
+          <div><div class="review-name">Priya Nair</div><div class="review-date">5 months ago</div></div>
+        </div>
+        <div class="review-stars">&#11088;&#11088;&#9734;&#9734;&#9734;</div>
+        <p>Doctor is good but it was difficult to get an appointment slot quickly during peak hours.</p>
+      </div>
+      <div class="review-card">
+        <div class="review-top">
+          <div class="review-avatar">M</div>
+          <div><div class="review-name">Manoj Gupta</div><div class="review-date">1 week ago</div></div>
+        </div>
+        <div class="review-stars">&#11088;&#11088;&#11088;&#11088;&#11088;</div>
+        <p>Excellent care for my asthma. Dr. Mehra took the time to adjust my medication and follow up personally.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= CONTACT ================= -->
+<section id="contact">
+  <div class="container">
+    <div class="center">
+      <span class="eyebrow">Get In Touch</span>
+      <h2 class="section-title">Book Your Appointment Today</h2>
+      <p class="section-sub">Visit us in person or consult online — we're here to help with your health concerns.</p>
+    </div>
+    <div class="contact-grid">
+      <div class="contact-card">
+        <h3>City Care Medical Centre</h3>
+        <div class="contact-row">
+          <div class="icon">&#128222;</div>
+          <div><h4>Phone</h4><a href="tel:01412550812">0141 255 0812</a></div>
+        </div>
+        <div class="contact-row">
+          <div class="icon">&#128205;</div>
+          <div><h4>Location</h4><p>Jaipur, Rajasthan, India</p></div>
+        </div>
+        <div class="contact-row">
+          <div class="icon">&#128337;</div>
+          <div><h4>Timing</h4><p>9:00 AM – 8:00 PM (All Days)</p></div>
+        </div>
+        <div class="contact-row">
+          <div class="icon">&#128421;</div>
+          <div><h4>Online Consultation</h4><p>Available on request</p></div>
+        </div>
+        <div class="contact-actions">
+          <a href="tel:01412550812" class="btn btn-primary">&#128222; Call to Book</a>
+          <a href="https://wa.me/911412550812" class="btn btn-whatsapp">&#128172; WhatsApp Us</a>
+        </div>
+      </div>
+      <div class="map-card">
+        <iframe src="https://www.google.com/maps?q=Jaipur,Rajasthan,India&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= FOOTER ================= -->
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <div class="footer-logo"><div class="logo-icon">&#10010;</div>City Care Medical Centre</div>
+        <p>Trusted Internal Medicine care in Jaipur, led by Dr. Arjun Mehra (MBBS, MD) with 35+ years of clinical experience.</p>
+      </div>
+      <div>
+        <h4>Quick Links</h4>
+        <ul>
+          <li><a href="#about">About Doctor</a></li>
+          <li><a href="#services">Services</a></li>
+          <li><a href="#why">Why Choose Us</a></li>
+          <li><a href="#reviews">Reviews</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Contact</h4>
+        <ul>
+          <li>&#128222; 0141 255 0812</li>
+          <li>&#128205; Jaipur, Rajasthan, India</li>
+          <li>&#128337; 9:00 AM – 8:00 PM</li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      &copy; 2026 City Care Medical Centre. All rights reserved.
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
